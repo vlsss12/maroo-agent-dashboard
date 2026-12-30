@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="color-scheme" content="light" />
+    <title>Maroo Agent Dashboard</title>
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="app.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="wrap bar">
+        <strong class="brand"
+          ><svg width="34" height="34" viewBox="0 0 36 36" aria-hidden="true">
+            <rect width="36" height="36" rx="11" fill="#103d34" />
+            <path
+              d="M7 24 13 12 18 22 23 12 29 24"
+              stroke="#b9f587"
+              stroke-width="3.4"
+              fill="none"
+              stroke-linejoin="round"
+            /></svg
+          >Maroo <span>Agent Dashboard</span></strong
+        ><span class="net">Maroo Testnet · 4100101</span>
+      </div>
+    </header>
+    <main class="wrap">
+      <div class="bar intro">
+        <div>
+          <h1>Agent overview</h1>
+          <div id="stamp" role="status">Reading the network…</div>
+        </div>
+        <form id="search">
+          <label
+            >Agent ID
+            <input
+              id="agent"
+              inputmode="numeric"
+              pattern="[0-9]+"
+              required
+              maxlength="77"
+              value="0" /></label
+          ><button id="refresh">Refresh</button>
+        </form>
+      </div>
+      <div id="notice" role="alert" hidden></div>
+      <section class="top">
+        <article class="hero">
+          <svg
+            id="terrain"
+            viewBox="0 0 760 270"
+            preserveAspectRatio="xMaxYMax slice"
+            aria-hidden="true"
+          ></svg>
+          <div class="foreground">
+            <div class="over">Agent wallet balance</div>
+            <div class="amount"><strong id="balance">…</strong> tOKRW</div>
+            <div class="wallet">
+              <a id="owner">Reading wallet</a
+              ><button class="copy" id="copy" disabled>Copy</button>
+            </div>
+          </div>
+        </article>
+        <article class="profile">
+          <div class="line">
+            <div class="icon">M</div>
+            <div>
+              <h2 id="name">Agent identity</h2>
+              <span id="number">ERC-8004</span>
+            </div>
+          </div>
+          <p id="description"></p>
+          <div class="bar">
+            <span>Reputation</span><strong id="clients">…</strong>
+          </div>
+          <div class="bar"><span>Owner</span><a id="holder">…</a></div>
+          <button class="text" id="profile" disabled>View registration</button>
+        </article>
+      </section>
+      <div class="tabs" role="group" aria-label="Dashboard section">
+        <button data-tab="activity" aria-pressed="true">Activity</button
+        ><button data-tab="contracts" aria-pressed="false">
+          Contracts &amp; PCL</button
+        ><button data-tab="network" aria-pressed="false">
+          Privacy &amp; EAS
+        </button>
+      </div>
+      <section id="activity" class="panel">
+        <div class="bar">
+          <h2>Wallet transactions</h2>
+          <select aria-label="Filter wallet transactions" id="filter">
+            <option value="">All transactions</option>
+            <option>Identity</option>
+            <option>Contract</option>
+            <option>PCL</option>
+            <option>Transfer</option>
+          </select>
+        </div>
+        <div class="scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>Action</th>
+                <th>Block</th>
+                <th>Value · tOKRW</th>
+                <th>Fee · tOKRW</th>
+                <th>Status</th>
+                <th>Receipt</th>
+              </tr>
+            </thead>
+            <tbody id="rows"></tbody>
+          </table>
+        </div>
+        <p class="note" id="summary">Fetching explorer data…</p>
+      </section>
+      <section id="contracts" hidden>
+        <div class="grid" id="addresses"></div>
+      </section>
+      <section id="network" hidden>
+        <div class="grid">
+          <article>
+            <h2>Privacy pool</h2>
+            <p>
+              Network-wide shielded OKRW deposits, transfers and withdrawals.
+              Leaf count measures tree entries across the pool.
+            </p>
+            <div id="pool"></div>
+          </article>
+          <article>
+            <h2>Ethereum Attestation Service</h2>
+            <p>
+              Schema definitions, signed attestations and their index on Maroo.
+              These addresses describe the network, not a personal verification
+              result.
+            </p>
+            <div id="eas"></div>
+          </article>
+        </div>
+      </section>
+      <footer class="bar">
+        <span>Independent community dashboard · Read only</span
+        ><a href="https://github.com/vlsss12/maroo-agent-dashboard">GitHub</a>
+      </footer>
+    </main>
+    <dialog id="details">
+      <div class="bar">
+        <h2>Agent registration</h2>
+        <button id="close">Close</button>
+      </div>
+      <pre id="metadata"></pre>
+      <p>
+        Only inline JSON is displayed. External profile links are never loaded
+        automatically.
+      </p>
+      <a id="registry">Identity registry</a>
+    </dialog>
+  </body>
+</html>
